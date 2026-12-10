@@ -23,11 +23,14 @@
       --border-washi: #DFD8C8;
     }
 
+    html {
+      scroll-behavior: smooth;
+    }
+
     body {
       background-color: var(--washi);
       color: var(--sumi);
       font-family: 'Noto Sans JP', sans-serif;
-      /* 繊細な和紙繊維＋麻の葉風の微細パターン */
       background-image:
         radial-gradient(rgba(197, 160, 89, 0.09) 1px, transparent 0),
         linear-gradient(to bottom, rgba(255,255,255,0.4), rgba(223,216,200,0.2));
@@ -42,25 +45,17 @@
       font-family: 'Cormorant Garamond', serif;
     }
 
-    /* 縦書き装飾 */
     .writing-vertical {
       writing-mode: vertical-rl;
       text-orientation: upright;
     }
 
-    /* 金箔グラデーション文字 */
     .text-kinpaku {
       background: linear-gradient(135deg, #E5C88B 0%, #C5A059 45%, #F2DCA8 70%, #9E7936 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
     }
-    .text-kinpaku-dark {
-      background: linear-gradient(135deg, #8F6B29 0%, #C29B52 50%, #7A581E 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
 
-    /* 漆黒ヒーロー背景（青海波・組子風の幾何学ライン） */
     .bg-urushi-pattern {
       background-color: var(--urushi);
       background-image:
@@ -69,7 +64,6 @@
         repeating-linear-gradient(45deg, rgba(197, 160, 89, 0.03) 0px, rgba(197, 160, 89, 0.03) 1px, transparent 1px, transparent 14px);
     }
 
-    /* 和の隅金具（コーナーフレーム）カード */
     .washi-craft-card {
       position: relative;
       background: var(--washi-card);
@@ -108,7 +102,6 @@
       height: 22px;
     }
 
-    /* 朱印（落款）風スタンプ */
     .hanko-seal {
       border: 1.5px solid #A6372D;
       color: #A6372D;
@@ -118,7 +111,6 @@
       box-shadow: inset 0 0 0 1px rgba(166, 55, 45, 0.25);
     }
 
-    /* 水引風の細い金線仕切り */
     .mizuhiki-divider {
       height: 1px;
       background: linear-gradient(90deg, transparent 0%, rgba(197, 160, 89, 0.6) 50%, transparent 100%);
@@ -127,18 +119,32 @@
 </head>
 <body class="min-h-screen flex flex-col selection:bg-[#C5A059]/25">
 
-  <!-- ヘッダー（漆黒×金箔） -->
+  <!-- ヘッダー（左上に三本線メニュー配置） -->
   <header class="sticky top-0 z-40 bg-[#141311]/95 backdrop-blur-md border-b border-[#C5A059]/25 text-[#F4F0E6]">
-    <div class="max-w-6xl mx-auto px-5 h-16 flex items-center justify-between">
-      <a href="#" class="flex items-center gap-3 group">
-        <span class="w-8 h-8 border border-[#C5A059]/70 bg-[#1E1C19] text-[#E5C88B] flex items-center justify-center font-mincho text-base font-bold shadow-inner group-hover:border-[#E5C88B] transition">
-          創
-        </span>
-        <div class="flex flex-col">
-          <span class="font-en text-xl sm:text-2xl font-semibold tracking-[0.12em] leading-none text-[#F4F0E6]">CreativeLA</span>
-          <span class="text-[9px] tracking-[0.22em] text-[#C5A059] uppercase mt-0.5">Digital Craft Studio</span>
-        </div>
-      </a>
+    <div class="max-w-6xl mx-auto px-4 sm:px-5 h-16 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <!-- 左上の三本線ハンバーガーボタン -->
+        <button
+          id="menu-open-btn"
+          onclick="openDrawer()"
+          aria-label="メニューを開く"
+          class="w-10 h-10 flex flex-col items-center justify-center gap-1.5 border border-[#C5A059]/40 bg-[#1E1C19] hover:border-[#E5C88B] transition"
+        >
+          <span class="w-5 h-[1.5px] bg-[#E5C88B] block"></span>
+          <span class="w-5 h-[1.5px] bg-[#E5C88B] block"></span>
+          <span class="w-3.5 h-[1.5px] bg-[#C5A059] block self-start ml-2.5"></span>
+        </button>
+
+        <a href="#" class="flex items-center gap-2.5 group">
+          <span class="w-8 h-8 border border-[#C5A059]/70 bg-[#1E1C19] text-[#E5C88B] flex items-center justify-center font-mincho text-base font-bold shadow-inner group-hover:border-[#E5C88B] transition">
+            創
+          </span>
+          <div class="flex flex-col">
+            <span class="font-en text-xl sm:text-2xl font-semibold tracking-[0.12em] leading-none text-[#F4F0E6]">CreativeLA</span>
+            <span class="text-[9px] tracking-[0.22em] text-[#C5A059] uppercase mt-0.5">Digital Craft Studio</span>
+          </div>
+        </a>
+      </div>
 
       <nav class="hidden md:flex items-center gap-7 text-xs tracking-[0.16em] text-[#D6CFC2]">
         <a href="#philosophy" class="hover:text-[#E5C88B] transition">選ばれる理由</a>
@@ -147,23 +153,74 @@
         <a href="#pro-pass" class="hover:text-[#E5C88B] transition">共通PROパス</a>
       </nav>
 
-      <a href="#pro-pass" class="text-xs px-4 py-2 bg-gradient-to-r from-[#B8924A] to-[#D4B26A] text-[#141311] font-bold tracking-wider rounded-xs hover:brightness-110 transition">
+      <a href="#pro-pass" class="text-xs px-3.5 sm:px-4 py-2 bg-gradient-to-r from-[#B8924A] to-[#D4B26A] text-[#141311] font-bold tracking-wider rounded-xs hover:brightness-110 transition">
         PROパス案内
       </a>
     </div>
   </header>
 
-  <!-- ヒーローセクション（黒漆×縦書き×金箔） -->
+  <!-- 左スライドメニュー（ドロワー） -->
+  <div id="nav-drawer-overlay" onclick="closeDrawer()" class="fixed inset-0 z-50 hidden bg-black/65 backdrop-blur-xs">
+    <aside onclick="event.stopPropagation()" class="w-72 sm:w-80 max-w-[85vw] h-full bg-[#141311] text-[#F4F0E6] border-r border-[#C5A059]/40 flex flex-col justify-between p-6 overflow-y-auto shadow-2xl">
+      <div>
+        <div class="flex items-center justify-between pb-5 border-b border-[#C5A059]/25">
+          <div class="flex items-center gap-2.5">
+            <span class="w-7 h-7 border border-[#C5A059]/70 text-[#E5C88B] flex items-center justify-center font-mincho text-sm font-bold">創</span>
+            <span class="font-en text-xl font-semibold tracking-wider text-[#F4F0E6]">CreativeLA</span>
+          </div>
+          <button onclick="closeDrawer()" aria-label="メニューを閉じる" class="w-9 h-9 flex items-center justify-center text-[#C5A059] hover:text-white border border-white/10">
+            ✕
+          </button>
+        </div>
+
+        <div class="py-5 border-b border-white/10">
+          <p class="font-en text-[10px] tracking-[0.28em] text-[#C5A059] uppercase mb-3">Navigation</p>
+          <ul class="space-y-3 text-sm font-mincho tracking-wider">
+            <li><a href="#philosophy" onclick="closeDrawer()" class="block py-1 text-[#E7E2D8] hover:text-[#E5C88B]">一、選ばれる理由</a></li>
+            <li><a href="#tools" onclick="closeDrawer()" class="block py-1 text-[#E7E2D8] hover:text-[#E5C88B]">二、五つの道具一覧</a></li>
+            <li><a href="#compare" onclick="closeDrawer()" class="block py-1 text-[#E7E2D8] hover:text-[#E5C88B]">三、目的別・用途早見表</a></li>
+            <li><a href="#pro-pass" onclick="closeDrawer()" class="block py-1 text-[#E5C88B] font-bold">四、全ツール共通PROパス</a></li>
+            <li><a href="#guide" onclick="closeDrawer()" class="block py-1 text-[#E7E2D8] hover:text-[#E5C88B]">五、データの扱い・安心設計</a></li>
+          </ul>
+        </div>
+
+        <div class="py-5 border-b border-white/10">
+          <p class="font-en text-[10px] tracking-[0.28em] text-[#C5A059] uppercase mb-3">Direct Launch</p>
+          <ul class="space-y-2.5 text-xs text-[#CFC8BA]">
+            <li><a href="https://jou-studio.creativela.workers.dev" target="_blank" rel="noopener noreferrer" class="flex justify-between py-1 hover:text-[#E5C88B]"><span>『帖 — JOU』プロフィール冊子</span><span>↗</span></a></li>
+            <li><a href="https://tsuzuri-studio.creativela.workers.dev" target="_blank" rel="noopener noreferrer" class="flex justify-between py-1 hover:text-[#E5C88B]"><span>『綴 — TSUZURI』3D封筒・招待状</span><span>↗</span></a></li>
+            <li><a href="https://haku-studio.creativela.workers.dev" target="_blank" rel="noopener noreferrer" class="flex justify-between py-1 hover:text-[#E5C88B]"><span>『箔 — HAKU』見積書・依頼条件</span><span>↗</span></a></li>
+            <li><a href="https://sai-studio.creativela.workers.dev" target="_blank" rel="noopener noreferrer" class="flex justify-between py-1 hover:text-[#E5C88B]"><span>『裁 — SAI』比較資料シート</span><span>↗</span></a></li>
+            <li><a href="https://michishirube.creativela.workers.dev" target="_blank" rel="noopener noreferrer" class="flex justify-between py-1 hover:text-[#E5C88B]"><span>『道しるべ』旅のしおり・精算</span><span>↗</span></a></li>
+          </ul>
+        </div>
+
+        <div class="py-5">
+          <p class="font-en text-[10px] tracking-[0.28em] text-[#C5A059] uppercase mb-3">Support &amp; Policy</p>
+          <ul class="space-y-2.5 text-xs text-[#B5AEA0]">
+            <li><button onclick="closeDrawer(); openLegalModal('terms')" class="hover:text-[#E5C88B]">利用規約</button></li>
+            <li><button onclick="closeDrawer(); openLegalModal('privacy')" class="hover:text-[#E5C88B]">プライバシーポリシー</button></li>
+            <li><button onclick="closeDrawer(); openLegalModal('tokushoho')" class="hover:text-[#E5C88B]">購入・特商法表記</button></li>
+            <li><button onclick="closeDrawer(); openLegalModal('contact')" class="text-[#E5C88B] underline underline-offset-4">お問い合わせ（メール）</button></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="pt-4 border-t border-white/10 text-[10px] text-[#78716C]">
+        &copy; 2026 CreativeLA Studio
+      </div>
+    </aside>
+  </div>
+
+  <!-- ヒーローセクション（スマホで変な改行が起きない4段構成） -->
   <section class="bg-urushi-pattern text-[#F4F0E6] relative overflow-hidden border-b-2 border-[#C5A059]/40">
-    <!-- 背景の透かし漢字 -->
     <div class="pointer-events-none select-none absolute -right-6 top-6 font-mincho text-[180px] sm:text-[260px] font-bold text-[#C5A059]/[0.04] leading-none">
       匠
     </div>
 
-    <div class="max-w-6xl mx-auto px-5 py-16 sm:py-24 relative z-10">
+    <div class="max-w-6xl mx-auto px-5 py-14 sm:py-24 relative z-10">
       <div class="flex flex-col lg:flex-row items-center justify-between gap-10">
 
-        <!-- メインコピー -->
         <div class="max-w-2xl text-center lg:text-left">
           <div class="inline-flex items-center gap-2.5 px-3 py-1 border border-[#C5A059]/40 bg-[#1E1C19]/80 mb-6">
             <span class="w-1.5 h-1.5 rotate-45 bg-[#C5A059]"></span>
@@ -172,9 +229,9 @@
             </span>
           </div>
 
-          <h1 class="font-mincho text-3xl sm:text-4xl md:text-[44px] font-bold leading-[1.35] tracking-wide mb-6">
-            面倒な作業を、もっと簡単に。<br />
-            完成するものを、<span class="text-kinpaku">もっと美しく。</span>
+          <h1 class="font-mincho text-[28px] sm:text-4xl md:text-[42px] font-bold leading-[1.45] tracking-wide mb-6">
+            <span class="block sm:inline">面倒な作業を、</span><span class="block sm:inline">もっと簡単に。</span><br class="hidden sm:inline" />
+            <span class="block sm:inline mt-1.5 sm:mt-0">完成するものを、</span><span class="block sm:inline text-kinpaku">もっと美しく。</span>
           </h1>
 
           <p class="text-xs sm:text-sm md:text-base text-[#CFC8BA] leading-relaxed mb-8 max-w-xl mx-auto lg:mx-0">
@@ -192,7 +249,6 @@
             </a>
           </div>
 
-          <!-- 3つの安心バッジ -->
           <div class="mt-9 pt-6 border-t border-white/10 flex flex-wrap justify-center lg:justify-start gap-x-6 gap-y-2 text-[11px] sm:text-xs text-[#B5AEA0]">
             <span>✦ アカウント登録・ログイン不要</span>
             <span>✦ スマホひとつで作成〜画像保存完結</span>
@@ -200,7 +256,6 @@
           </div>
         </div>
 
-        <!-- 右側：和の縦書きコンセプト札（PC・タブレット表示で映える装飾） -->
         <div class="hidden sm:flex items-center gap-5 bg-[#1A1815]/90 border border-[#C5A059]/35 px-7 py-8 shadow-2xl">
           <div class="writing-vertical font-mincho text-sm tracking-[0.35em] text-[#D6CFC2] h-52 leading-loose border-l border-[#C5A059]/25 pl-4">
             特化せる道具は、迷いを消す。
@@ -218,12 +273,12 @@
     </div>
   </section>
 
-  <!-- 差別化セクション：なぜCreativeLAが選ばれるのか -->
+  <!-- 差別化セクション -->
   <section id="philosophy" class="max-w-6xl mx-auto px-5 py-16 w-full">
     <div class="text-center max-w-2xl mx-auto mb-12">
       <span class="font-en text-xs tracking-[0.3em] uppercase text-[#967231] block mb-2">Why CreativeLA</span>
-      <h2 class="font-mincho text-2xl sm:text-3xl font-bold text-[#1C1A17] mb-3">
-        「何でもできる」ではなく、<br class="sm:hidden" />「この作業が一番速くて美しい」
+      <h2 class="font-mincho text-2xl sm:text-3xl font-bold text-[#1C1A17] mb-3 leading-snug">
+        「何でもできる」ではなく、<br />「この作業が一番速くて美しい」
       </h2>
       <div class="mizuhiki-divider w-40 mx-auto my-4"></div>
       <p class="text-xs sm:text-sm text-[#57524A] leading-relaxed">
@@ -285,7 +340,7 @@
     </div>
   </main>
 
-  <!-- 競合との違い・用途早見表 -->
+  <!-- 用途早見表 -->
   <section id="compare" class="max-w-6xl mx-auto px-5 py-12 w-full">
     <div class="bg-[#FAF8F2] border border-[#DFD8C8] p-6 sm:p-10 shadow-xs">
       <div class="mb-7">
@@ -341,7 +396,7 @@
     </div>
   </section>
 
-  <!-- 全ツール共通PROパス案内（漆黒×金箔枠） -->
+  <!-- 全ツール共通PROパス案内 -->
   <section id="pro-pass" class="max-w-6xl mx-auto px-5 py-12 w-full">
     <div class="bg-urushi-pattern text-[#F4F0E6] p-8 sm:p-12 relative overflow-hidden border-2 border-[#C5A059]/60 shadow-2xl">
       <div class="pointer-events-none select-none absolute right-6 bottom-2 font-mincho text-[140px] sm:text-[200px] font-bold text-[#C5A059]/[0.05] leading-none">
@@ -381,18 +436,18 @@
             rel="noopener noreferrer"
             class="inline-flex items-center justify-center px-7 py-4 bg-gradient-to-r from-[#C5A059] to-[#E2C383] text-[#141311] font-mincho font-bold text-xs sm:text-sm tracking-widest hover:brightness-105 transition shadow-lg"
           >
-            全ツール共通パスを note で見る ↗
+            全ツール共通パスを note で入手 ↗
           </a>
           <span class="text-[11px] text-[#A8A093] leading-relaxed">
-            ※決済完了後、note記事内の有料エリアにパスコードが表示されます。<br class="hidden sm:inline" />
-            各ツール右上の「PRO解放」欄に入力してご利用ください。
+            ※決済完了後、有料記事エリアにパスコードが表示されます。<br class="hidden sm:inline" />
+            ※別の決済窓口も順次追加予定です。
           </span>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- ご利用案内・データの扱い -->
+  <!-- ご利用案内 -->
   <section id="guide" class="max-w-6xl mx-auto px-5 py-12 w-full">
     <div class="border-b border-[#DFD8C8] pb-3 mb-7">
       <span class="font-en text-xs tracking-[0.28em] uppercase text-[#967231] block mb-1">Safety &amp; Storage</span>
@@ -413,9 +468,9 @@
         </p>
       </div>
       <div class="bg-[#FAF8F2] border border-[#DFD8C8] p-6">
-        <h3 class="font-mincho font-bold text-[#1C1A17] mb-2">3. コードの再確認・機種変更時</h3>
+        <h3 class="font-mincho font-bold text-[#1C1A17] mb-2">3. コードの再確認・お問い合わせ</h3>
         <p class="text-[#57524A] leading-relaxed">
-          PRO認証状態はブラウザごとに保存されます。別の端末やブラウザで使う際は、購入済みのnote記事からパスコードを再確認のうえご入力ください。
+          PRO認証状態はブラウザごとに保存されます。コードが反映されない場合や不具合のご連絡は、<button onclick="openLegalModal('contact')" class="text-[#967231] underline font-medium">運営窓口メール</button>までお気軽にお知らせください。
         </p>
       </div>
     </div>
@@ -436,7 +491,7 @@
         <button onclick="openLegalModal('terms')" class="hover:text-[#E5C88B] underline underline-offset-4 transition">利用規約</button>
         <button onclick="openLegalModal('privacy')" class="hover:text-[#E5C88B] underline underline-offset-4 transition">プライバシーポリシー</button>
         <button onclick="openLegalModal('tokushoho')" class="hover:text-[#E5C88B] underline underline-offset-4 transition">購入・特商法表記</button>
-        <button onclick="openLegalModal('contact')" class="hover:text-[#E5C88B] underline underline-offset-4 transition">運営情報・お問い合わせ</button>
+        <button onclick="openLegalModal('contact')" class="hover:text-[#E5C88B] underline underline-offset-4 transition">お問い合わせ</button>
       </div>
     </div>
     <p class="text-center text-[11px] text-[#6E675C] mt-8">
@@ -445,8 +500,8 @@
   </footer>
 
   <!-- 法務・運営情報モーダル -->
-  <div id="legal-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/65 p-4 backdrop-blur-xs">
-    <div class="bg-[#FAF8F2] border-2 border-[#C5A059]/60 max-w-lg w-full max-h-[82vh] flex flex-col shadow-2xl">
+  <div id="legal-modal" onclick="closeLegalModal()" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/65 p-4 backdrop-blur-xs">
+    <div onclick="event.stopPropagation()" class="bg-[#FAF8F2] border-2 border-[#C5A059]/60 max-w-lg w-full max-h-[82vh] flex flex-col shadow-2xl">
       <div class="flex items-center justify-between px-6 py-4 bg-[#141311] text-[#F4F0E6]">
         <h3 id="modal-title" class="font-mincho font-bold text-base tracking-wider">案内</h3>
         <button onclick="closeLegalModal()" class="text-[#C5A059] hover:text-white text-lg px-2">✕</button>
@@ -464,7 +519,7 @@
       {
         kanji: "帖",
         en: "JOU",
-        accentColor: "#8C3B2B", // 弁柄（べんがら）
+        accentColor: "#8C3B2B",
         accentBg: "rgba(140, 59, 43, 0.08)",
         target: "個人クリエイター・サロン・個人事業主",
         subtitle: "3Dデジタルプロフィール・紹介冊子",
@@ -477,7 +532,7 @@
       {
         kanji: "綴",
         en: "TSUZURI",
-        accentColor: "#2B4C65", // 藍（あい）
+        accentColor: "#2B4C65",
         accentBg: "rgba(43, 76, 101, 0.08)",
         target: "イベント主催・店舗・お礼状を送りたい方",
         subtitle: "3D封筒・招待状＆案内状スタジオ",
@@ -490,7 +545,7 @@
       {
         kanji: "箔",
         en: "HAKU",
-        accentColor: "#967231", // 金茶（きんちゃ）
+        accentColor: "#967231",
         accentBg: "rgba(150, 114, 49, 0.10)",
         target: "イラスト・Live2D・動画・デザイン制作者",
         strength: "企業向け会計ソフトと違い、個人依頼のメモ解析と条件整理に特化",
@@ -502,7 +557,7 @@
       {
         kanji: "裁",
         en: "SAI",
-        accentColor: "#3B5E47", // 織部緑（おりべりょく）
+        accentColor: "#3B5E47",
         accentBg: "rgba(59, 94, 71, 0.08)",
         target: "プラン比較・検討資料を素早く作りたい方",
         strength: "Excelの表組み不要で、比較候補と出典を美しい画像資料へ即変換",
@@ -514,7 +569,7 @@
       {
         kanji: "道しるべ",
         en: "MICHISHIRUBE",
-        accentColor: "#5E436E", // 江戸紫（えどむらさき）
+        accentColor: "#5E436E",
         accentBg: "rgba(94, 67, 110, 0.08)",
         target: "グループ旅行・推し活遠征・お出かけ幹事",
         strength: "予定管理から立替精算まで一冊化。ロック画面画像で移動中も即確認",
@@ -526,12 +581,11 @@
     ];
 
     const grid = document.getElementById("tool-grid");
-    TOOLS.forEach((tool, idx) => {
+    TOOLS.forEach(tool => {
       const card = document.createElement("article");
       card.className = "washi-craft-card p-7 flex flex-col justify-between";
       card.innerHTML = `
         <div>
-          <!-- 上部ラベル：和の伝統色タグ＋英字 -->
           <div class="flex items-center justify-between gap-2 mb-5">
             <span class="text-[11px] font-medium px-2.5 py-1 tracking-wider" style="background:${tool.accentBg}; color:${tool.accentColor}; border-left: 2.5px solid ${tool.accentColor};">
               ${tool.target}
@@ -539,7 +593,6 @@
             <span class="font-en text-xs tracking-[0.25em] text-[#967231] font-semibold uppercase">${tool.en}</span>
           </div>
 
-          <!-- タイトル＋朱印風ナンバリング -->
           <div class="flex items-center gap-3.5 mb-3">
             <div class="w-12 h-12 shrink-0 border border-[#C5A059]/60 bg-[#141311] text-[#E5C88B] flex items-center justify-center font-mincho text-2xl font-bold shadow-xs">
               ${tool.kanji.charAt(0)}
@@ -550,7 +603,6 @@
             </div>
           </div>
 
-          <!-- 一番の強みハイライト -->
           <div class="my-4 px-3.5 py-2.5 bg-[#F4F0E6] border-l-2 border-[#C5A059] text-xs font-medium text-[#1C1A17] leading-relaxed">
             ✦ ${tool.strength}
           </div>
@@ -578,6 +630,26 @@
       grid.appendChild(card);
     });
 
+    function openDrawer() {
+      document.getElementById("nav-drawer-overlay").classList.remove("hidden");
+      document.body.style.overflow = "hidden";
+    }
+
+    function closeDrawer() {
+      document.getElementById("nav-drawer-overlay").classList.add("hidden");
+      document.body.style.overflow = "";
+    }
+
+    function copySupportEmail() {
+      navigator.clipboard.writeText("congtaidaoyuan@gmail.com").then(() => {
+        const btn = document.getElementById("copy-email-btn");
+        if (btn) {
+          btn.textContent = "コピーしました ✓";
+          setTimeout(() => { btn.textContent = "アドレスをコピー"; }, 2000);
+        }
+      });
+    }
+
     const LEGAL_CONTENT = {
       terms: {
         title: "利用規約",
@@ -598,18 +670,22 @@
         title: "PROライセンス・購入および特定商取引法に関するご案内",
         html: `
           <p><strong>販売形態：</strong>デジタルコンテンツ（PRO機能解放用パスコード）の買い切り販売</p>
-          <p><strong>販売プラットフォーム：</strong>note（株式会社note）の決済システムを通じて提供します。販売価格・お支払い方法は各note販売ページに記載の通りです。</p>
-          <p><strong>引き渡し時期：</strong>noteでの決済完了後、有料記事エリアにて即時にパスコードが表示されます。</p>
+          <p><strong>販売プラットフォーム：</strong>note（および順次追加予定のオンライン決済窓口）を通じて提供します。販売価格・お支払い方法は各販売ページに記載の通りです。</p>
+          <p><strong>引き渡し時期：</strong>決済完了後、購入者専用エリアにて即時にパスコードが表示されます。</p>
           <p><strong>返品・キャンセル：</strong>デジタルコンテンツの性質上、購入後の返品・返金・キャンセルはお受けできません。あらかじめ無料版で動作確認のうえご購入ください。</p>
-          <p><strong>コード紛失時の対応：</strong>購入済みのnoteアカウントにログインすることで、いつでも記事内のパスコードを再確認いただけます。</p>
+          <p><strong>コード紛失時の対応：</strong>購入時のアカウントまたは購入完了メールからいつでもパスコードを再確認いただけます。万が一確認できない場合はお問い合わせ窓口までご連絡ください。</p>
         `
       },
       contact: {
         title: "運営情報・お問い合わせ",
         html: `
-          <p><strong>運営：</strong>CreativeLA 制作室（masa_ai25）</p>
-          <p><strong>お問い合わせ窓口：</strong>不具合のご報告、PROコードが反映されない場合のご相談は、公式noteクリエイターページの「クリエイターへのお問い合わせ」または該当記事のコメント欄よりご連絡ください。</p>
-          <p><a href="https://note.com/masa_ai25" target="_blank" rel="noopener noreferrer" class="text-[#967231] underline font-medium">CreativeLA 公式noteページを開く ↗</a></p>
+          <p><strong>運営：</strong>CreativeLA 制作室</p>
+          <p><strong>お問い合わせ先メールアドレス：</strong></p>
+          <div class="p-3.5 bg-[#F4F0E6] border border-[#C5A059]/50 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <a href="mailto:congtaidaoyuan@gmail.com" class="font-mono text-xs sm:text-sm font-bold text-[#1C1A17] underline break-all">congtaidaoyuan@gmail.com</a>
+            <button id="copy-email-btn" onclick="copySupportEmail()" class="shrink-0 px-3 py-1.5 bg-[#141311] text-[#E5C88B] text-xs font-mincho tracking-wider">アドレスをコピー</button>
+          </div>
+          <p class="text-xs text-[#57524A]">不具合のご報告、PROコードが反映されない場合のご相談、機能のご要望などは上記メールアドレスまでお気軽にお送りください。</p>
         `
       }
     };
