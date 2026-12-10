@@ -123,7 +123,6 @@
   <header class="sticky top-0 z-40 bg-[#141311]/95 backdrop-blur-md border-b border-[#C5A059]/25 text-[#F4F0E6]">
     <div class="max-w-6xl mx-auto px-4 sm:px-5 h-16 flex items-center justify-between">
       <div class="flex items-center gap-3">
-        <!-- 左上の三本線ハンバーガーボタン -->
         <button
           id="menu-open-btn"
           onclick="openDrawer()"
@@ -212,26 +211,31 @@
     </aside>
   </div>
 
-  <!-- ヒーローセクション（スマホで変な改行が起きない4段構成） -->
+  <!-- ヒーローセクション（パターンA：文字サイズ強弱つきの洗練2行レイアウト） -->
   <section class="bg-urushi-pattern text-[#F4F0E6] relative overflow-hidden border-b-2 border-[#C5A059]/40">
     <div class="pointer-events-none select-none absolute -right-6 top-6 font-mincho text-[180px] sm:text-[260px] font-bold text-[#C5A059]/[0.04] leading-none">
       匠
     </div>
 
-    <div class="max-w-6xl mx-auto px-5 py-14 sm:py-24 relative z-10">
+    <div class="max-w-6xl mx-auto px-4 sm:px-5 py-14 sm:py-24 relative z-10">
       <div class="flex flex-col lg:flex-row items-center justify-between gap-10">
 
         <div class="max-w-2xl text-center lg:text-left">
-          <div class="inline-flex items-center gap-2.5 px-3 py-1 border border-[#C5A059]/40 bg-[#1E1C19]/80 mb-6">
+          <div class="inline-flex items-center gap-2.5 px-3 py-1 border border-[#C5A059]/40 bg-[#1E1C19]/80 mb-7">
             <span class="w-1.5 h-1.5 rotate-45 bg-[#C5A059]"></span>
             <span class="font-en text-xs tracking-[0.28em] uppercase text-[#E5C88B]">
               Refined Digital Stationery
             </span>
           </div>
 
-          <h1 class="font-mincho text-[28px] sm:text-4xl md:text-[42px] font-bold leading-[1.45] tracking-wide mb-6">
-            <span class="block sm:inline">面倒な作業を、</span><span class="block sm:inline">もっと簡単に。</span><br class="hidden sm:inline" />
-            <span class="block sm:inline mt-1.5 sm:mt-0">完成するものを、</span><span class="block sm:inline text-kinpaku">もっと美しく。</span>
+          <!-- パターンA：上段を少し控えめ、下段を大きく金箔にした美しい2行 -->
+          <h1 class="font-mincho tracking-wide mb-7">
+            <span class="block text-[20px] sm:text-[30px] md:text-[34px] font-medium text-[#E5DFD3] leading-snug mb-2">
+              面倒な作業を、もっと簡単に。
+            </span>
+            <span class="block text-[23px] sm:text-[38px] md:text-[44px] font-bold text-kinpaku leading-tight">
+              完成するものを、もっと美しく。
+            </span>
           </h1>
 
           <p class="text-xs sm:text-sm md:text-base text-[#CFC8BA] leading-relaxed mb-8 max-w-xl mx-auto lg:mx-0">
