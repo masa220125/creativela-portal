@@ -3,33 +3,21 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>CreativeLA｜静かな紙面と実利を届けるデジタル道具室</title>
-  <meta name="description" content="登録不要・ブラウザ完結のデジタル道具室。和モダンな紙面・カード・ガイドライン設計から、単発の請求・領収まとめまで。" />
+  <title>CreativeLA｜デジタル道具室・和モダンスタジオ</title>
+  <meta name="description" content="登録不要・ブラウザ完結で使えるデジタル道具室。料金表・比較シート・3Dカード・小冊子・ガイドライン設計ツールを公開中。" />
   <link
     rel="icon"
     type="image/svg+xml"
-    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23141416'/%3E%3Crect x='9' y='9' width='46' height='46' rx='4' fill='none' stroke='%23d4b068' stroke-width='2'/%3E%3Ctext x='32' y='41' font-size='24' text-anchor='middle' fill='%23f5f0e6' font-family='serif' font-weight='bold'%3E%E5%B8%96%3C/text%3E%3C/svg%3E"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23161618'/%3E%3Crect x='9' y='9' width='46' height='46' rx='3' fill='none' stroke='%23d4b068' stroke-width='2'/%3E%3Ctext x='32' y='41' font-size='24' text-anchor='middle' fill='%23f5f0e6' font-family='serif' font-weight='bold'%3E%E7%B8%B4%3C/text%3E%3C/svg%3E"
   />
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+JP:wght@400;500;700&family=Shippori+Mincho:wght@500;600;700&display=swap"
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+JP:wght@400;500;600;700&family=Shippori+Mincho:wght@500;600;700&display=swap"
     rel="stylesheet"
   />
   <style>
-    :root {
-      --bg-dark: #141416;
-      --bg-card: #1b1b1f;
-      --bg-paper: #faf8f3;
-      --ink-light: #f5f0e6;
-      --ink-muted: #a69f91;
-      --foil: #d4b068;
-      --vermilion: #b53324;
-      --line-dark: #2f2c25;
-      --line-light: #e2dcd0;
-    }
-
     * {
       box-sizing: border-box;
       -webkit-font-smoothing: antialiased;
@@ -42,316 +30,231 @@
     body {
       margin: 0;
       padding: 0;
-      background-color: var(--bg-dark);
-      color: var(--ink-light);
+      background-color: #161618;
+      color: #f4efe4;
       font-family: 'Noto Sans JP', -apple-system, BlinkMacSystemFont, sans-serif;
       overflow-x: hidden;
     }
 
     .font-mincho {
-      font-family: 'Shippori Mincho', Georgia, serif;
+      font-family: 'Shippori Mincho', serif;
     }
 
     .font-mono-code {
       font-family: 'JetBrains Mono', monospace;
     }
 
-    .hero-grain {
-      background-color: var(--bg-dark);
+    .studio-bg {
+      background-color: #161618;
       background-image:
-        radial-gradient(circle at 80% 20%, rgba(212, 176, 104, 0.11), transparent 45%),
-        radial-gradient(rgba(245, 240, 230, 0.04) 1px, transparent 1px);
-      background-size: 100% 100%, 18px 18px;
-    }
-
-    .paper-section {
-      background-color: var(--bg-paper);
-      color: #18181b;
+        radial-gradient(circle at 75% 15%, rgba(212, 176, 104, 0.1), transparent 45%),
+        radial-gradient(rgba(244, 239, 228, 0.045) 1px, transparent 1px);
+      background-size: 100% 100%, 20px 20px;
     }
   </style>
 </head>
-<body class="min-h-screen flex flex-col">
+<body class="min-h-screen flex flex-col studio-bg">
 
-  <!-- ==================== HEADER ==================== -->
-  <header class="sticky top-0 z-30 bg-[#141416]/95 backdrop-blur border-b border-[#2f2c25]">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
-      <a href="#top" class="flex items-center gap-3 min-w-0">
-        <div class="w-8 h-8 rounded-[4px] border border-[#d4b068]/70 bg-[#1e1d21] text-[#e8cb8b] font-mincho font-bold text-sm flex items-center justify-center shrink-0">
+  <!-- Header -->
+  <header class="sticky top-0 z-30 bg-[#161618]/95 backdrop-blur border-b border-[#2e2b24]">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between gap-4">
+      <a href="#top" class="flex items-center gap-2.5 min-w-0">
+        <span class="w-7 h-7 rounded-[3px] bg-[#1e1d20] border border-[#d4b068]/70 text-[#e6c989] font-mincho font-bold text-xs flex items-center justify-center shrink-0">
           帖
-        </div>
-        <div class="min-w-0">
-          <span class="font-mincho font-bold text-base tracking-[0.14em] text-[#f5f0e6]">CreativeLA</span>
-          <span class="hidden sm:inline-block ml-2.5 pl-2.5 border-l border-[#2f2c25] text-[11px] font-mono-code text-[#a69f91] tracking-wider">
-            DIGITAL STUDIO &amp; TOOLS
-          </span>
-        </div>
+        </span>
+        <span class="font-mincho font-bold text-sm sm:text-base tracking-[0.14em] text-[#f4efe4] truncate">
+          CreativeLA
+        </span>
       </a>
 
-      <nav class="flex items-center gap-4 sm:gap-6 text-xs font-medium text-[#d8d1c2]">
-        <a href="#suite" class="hover:text-[#e8cb8b] transition">紙面・案内道具</a>
-        <a href="#practical" class="hover:text-[#e8cb8b] transition">実利ツール</a>
-        <a href="#note-guides" class="hover:text-[#e8cb8b] transition">note案内</a>
+      <nav class="flex items-center gap-4 sm:gap-6 text-xs text-[#c7c0b2]">
+        <a href="#tools" class="hover:text-[#e6c989] transition">ツール一覧</a>
+        <a href="#notes" class="hover:text-[#e6c989] transition">note案内</a>
       </nav>
     </div>
   </header>
 
-  <!-- ==================== HERO ==================== -->
-  <section id="top" class="hero-grain border-b border-[#2f2c25] py-16 sm:py-24 px-4 sm:px-6">
-    <div class="max-w-6xl mx-auto">
-      <div class="border border-[#d4b068]/35 rounded-[4px] p-6 sm:p-12 relative">
-        <span class="hidden sm:inline-block text-[10px] font-mono-code tracking-[0.22em] uppercase px-3 py-1 rounded-full border border-[#d4b068]/50 text-[#e8cb8b] bg-[#1e1c18] mb-5">
-          BROWSER NATIVE · NO LOGIN REQUIRED
-        </span>
+  <!-- Hero -->
+  <section id="top" class="py-14 sm:py-20 px-4 sm:px-6 border-b border-[#2e2b24]">
+    <div class="max-w-6xl mx-auto border border-[#d4b068]/40 bg-[#1b1b1e]/90 rounded-[4px] p-6 sm:p-10">
+      <div class="text-[11px] font-mono-code tracking-[0.2em] uppercase text-[#d4b068]">
+        CREATIVE STUDIO · BROWSER TOOLS
+      </div>
+      <h1 class="font-mincho font-bold text-2xl sm:text-4xl text-[#f4efe4] leading-snug mt-3">
+        紙面の美しさと使いやすさを、ブラウザひとつで。
+      </h1>
+      <p class="text-xs sm:text-sm text-[#bfb8a8] leading-relaxed mt-3 max-w-2xl">
+        登録不要・ブラウザ完結で使えるWebツール群を公開しています。料金表や規約シート、3Dカードや小冊子まで目的に合わせてお選びください。
+      </p>
 
-        <h1 class="font-mincho font-bold text-2xl sm:text-4xl lg:text-[42px] leading-[1.35] tracking-wide text-[#f5f0e6] max-w-3xl">
-          静かな紙面の美しさと、
-          <span class="text-[#e8cb8b]">迷わず使える実利</span>をひとつの場に。
-        </h1>
-
-        <p class="mt-4 text-xs sm:text-sm text-[#c7c0b2] leading-relaxed max-w-2xl">
-          個人クリエイターや小規模事業者の「伝える・渡す・整える」をブラウザ完結で支えるツール群です。
-          登録不要で今すぐ試せ、必要に応じて買い切りパスコードで拡張機能を開放できます。
-        </p>
-
-        <div class="mt-8 flex flex-wrap items-center gap-3">
-          <a
-            href="https://nori-studio.creativela.workers.dev/"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="px-5 py-3 rounded-[3px] bg-[#b53324] hover:bg-[#9c291c] text-[#fff6f5] text-xs sm:text-sm font-bold tracking-wide transition"
-          >
-            規 — NORI を開く ↗
-          </a>
-          <a
-            href="https://note.com/masa_ai25/n/n95f4eff7c66d?sub_rt=share_pw"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="px-5 py-3 rounded-[3px] border border-[#d4b068]/60 bg-[#1e1c18] hover:bg-[#27241e] text-[#e8cb8b] text-xs sm:text-sm font-semibold transition"
-          >
-            規 — NORI のnoteを見る ↗
-          </a>
-          <a
-            href="#suite"
-            class="px-4 py-3 rounded-[3px] border border-[#3a362e] text-[#d8d1c2] hover:text-white text-xs sm:text-sm font-medium transition"
-          >
-            全ツール一覧へ ↓
-          </a>
-        </div>
+      <div class="mt-6 flex flex-wrap items-center gap-3">
+        <a
+          href="https://nori-studio.creativela.workers.dev/"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="px-4 py-2.5 rounded-[3px] bg-[#b53324] hover:bg-[#9c291c] text-white text-xs sm:text-sm font-bold transition"
+        >
+          規 — NORI を開く ↗
+        </a>
+        <a
+          href="https://note.com/masa_ai25/n/n95f4eff7c66d?sub_rt=share_pw"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="px-4 py-2.5 rounded-[3px] border border-[#d4b068]/60 bg-[#232226] hover:bg-[#2b2a2f] text-[#e6c989] text-xs sm:text-sm font-semibold transition"
+        >
+          規 — NORI のnote記事 ↗
+        </a>
       </div>
     </div>
   </section>
 
-  <!-- ==================== PAPER & GUIDE SUITE ==================== -->
-  <section id="suite" class="py-14 sm:py-20 px-4 sm:px-6 border-b border-[#2f2c25]">
-    <div class="max-w-6xl mx-auto space-y-8">
-      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 border-b border-[#2f2c25] pb-4">
-        <div>
-          <div class="text-[11px] font-mono-code tracking-[0.18em] uppercase text-[#d4b068]">STUDIO SUITE</div>
-          <h2 class="font-mincho font-bold text-xl sm:text-2xl text-[#f5f0e6] mt-1">紙面・カード・ガイドライン設計室</h2>
-        </div>
-        <p class="text-xs text-[#a69f91]">料金表・規約シート・比較表・3Dカード・小冊子</p>
+  <!-- Tools Grid -->
+  <section id="tools" class="py-14 sm:py-16 px-4 sm:px-6 border-b border-[#2e2b24]">
+    <div class="max-w-6xl mx-auto space-y-6">
+      <div class="flex items-end justify-between gap-4 border-b border-[#2e2b24] pb-3">
+        <h2 class="font-mincho font-bold text-xl sm:text-2xl text-[#f4efe4]">公開中のツール一覧</h2>
+        <span class="text-[11px] font-mono-code text-[#9c9586]">CREATIVE STUDIO</span>
       </div>
 
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
         <!-- 規 — NORI -->
-        <article class="bg-[#1b1b1f] border border-[#d4b068]/60 rounded-[4px] p-5 flex flex-col justify-between space-y-4">
-          <div class="space-y-2.5">
+        <div class="bg-[#1b1b1e] border border-[#d4b068]/60 rounded-[4px] p-5 flex flex-col justify-between space-y-4">
+          <div class="space-y-1.5">
             <div class="flex items-center justify-between">
-              <span class="font-mincho font-bold text-lg text-[#f5f0e6]">規 — NORI</span>
-              <span class="text-[10px] font-mono-code px-2 py-0.5 rounded-[2px] bg-[#b53324]/20 text-[#f29b91] border border-[#b53324]/40">NEW</span>
+              <span class="font-mincho font-bold text-lg text-[#f4efe4]">規 — NORI</span>
+              <span class="text-[10px] font-mono-code px-2 py-0.5 rounded-[2px] bg-[#b53324]/25 text-[#f29b91]">NEW</span>
             </div>
-            <p class="text-xs text-[#c7c0b2] leading-relaxed">
-              ご依頼ガイドライン・利用規約設計室。OK/要相談/NG一覧、朱印、同意チェック付きWeb規約URLを即作成。
+            <p class="text-xs text-[#bfb8a8] leading-relaxed">
+              ご依頼ガイドライン・利用規約設計室。OK/要相談/NG一覧・朱印・同意確認URLを作成できます。
             </p>
           </div>
-          <div class="pt-3 border-t border-[#2d2a23] flex items-center justify-between gap-2 text-xs">
-            <a href="https://nori-studio.creativela.workers.dev/" target="_blank" rel="noopener noreferrer" class="font-bold text-[#e8cb8b] hover:underline">
+          <div class="pt-3 border-t border-[#2c2922] flex items-center justify-between text-xs">
+            <a href="https://nori-studio.creativela.workers.dev/" target="_blank" rel="noopener noreferrer" class="font-bold text-[#e6c989] hover:underline">
               ツールを開く ↗
             </a>
-            <a href="https://note.com/masa_ai25/n/n95f4eff7c66d?sub_rt=share_pw" target="_blank" rel="noopener noreferrer" class="text-[#a69f91] hover:text-[#f5f0e6]">
+            <a href="https://note.com/masa_ai25/n/n95f4eff7c66d?sub_rt=share_pw" target="_blank" rel="noopener noreferrer" class="text-[#a69f91] hover:text-[#f4efe4]">
               note記事 ↗
             </a>
           </div>
-        </article>
+        </div>
 
         <!-- 箔 — HAKU -->
-        <article class="bg-[#1b1b1f] border border-[#2f2c25] hover:border-[#d4b068]/50 rounded-[4px] p-5 flex flex-col justify-between space-y-4 transition">
-          <div class="space-y-2.5">
-            <div class="flex items-center justify-between">
-              <span class="font-mincho font-bold text-lg text-[#f5f0e6]">箔 — HAKU</span>
-              <span class="text-[10px] font-mono-code text-[#a69f91]">PRICE LIST</span>
-            </div>
-            <p class="text-xs text-[#c7c0b2] leading-relaxed">
-              料金表・お品書き設計室。雑メモ流し込みから複数比率の高解像度PNG書き出しまで対応。
+        <div class="bg-[#1b1b1e] border border-[#2e2b24] hover:border-[#d4b068]/45 rounded-[4px] p-5 flex flex-col justify-between space-y-4 transition">
+          <div class="space-y-1.5">
+            <div class="font-mincho font-bold text-lg text-[#f4efe4]">箔 — HAKU</div>
+            <p class="text-xs text-[#bfb8a8] leading-relaxed">
+              料金表・お品書き設計室。複数サイズ比率と和紙装丁テーマに対応した高解像度PNG出力。
             </p>
           </div>
-          <div class="pt-3 border-t border-[#2d2a23] flex items-center justify-between text-xs">
-            <a href="https://haku-studio.creativela.workers.dev/" target="_blank" rel="noopener noreferrer" class="font-bold text-[#e8cb8b] hover:underline">
+          <div class="pt-3 border-t border-[#2c2922] text-xs">
+            <a href="https://haku-studio.creativela.workers.dev/" target="_blank" rel="noopener noreferrer" class="font-bold text-[#e6c989] hover:underline">
               ツールを開く ↗
             </a>
           </div>
-        </article>
+        </div>
 
         <!-- 裁 — SAI -->
-        <article class="bg-[#1b1b1f] border border-[#2f2c25] hover:border-[#d4b068]/50 rounded-[4px] p-5 flex flex-col justify-between space-y-4 transition">
-          <div class="space-y-2.5">
-            <div class="flex items-center justify-between">
-              <span class="font-mincho font-bold text-lg text-[#f5f0e6]">裁 — SAI</span>
-              <span class="text-[10px] font-mono-code text-[#a69f91]">COMPARISON</span>
-            </div>
-            <p class="text-xs text-[#c7c0b2] leading-relaxed">
-              比較・まとめシート設計室。候補ごとのメリット・注意点や比較軸、推し・結論を1枚に組版。
+        <div class="bg-[#1b1b1e] border border-[#2e2b24] hover:border-[#d4b068]/45 rounded-[4px] p-5 flex flex-col justify-between space-y-4 transition">
+          <div class="space-y-1.5">
+            <div class="font-mincho font-bold text-lg text-[#f4efe4]">裁 — SAI</div>
+            <p class="text-xs text-[#bfb8a8] leading-relaxed">
+              比較・まとめシート設計室。候補ごとの比較や推し・結論を1枚の紙面に組版。
             </p>
           </div>
-          <div class="pt-3 border-t border-[#2d2a23] flex items-center justify-between text-xs">
-            <a href="https://sai-studio.creativela.workers.dev/" target="_blank" rel="noopener noreferrer" class="font-bold text-[#e8cb8b] hover:underline">
+          <div class="pt-3 border-t border-[#2c2922] text-xs">
+            <a href="https://sai-studio.creativela.workers.dev/" target="_blank" rel="noopener noreferrer" class="font-bold text-[#e6c989] hover:underline">
               ツールを開く ↗
             </a>
           </div>
-        </article>
+        </div>
 
         <!-- 綴 — TSUZURI -->
-        <article class="bg-[#1b1b1f] border border-[#2f2c25] hover:border-[#d4b068]/50 rounded-[4px] p-5 flex flex-col justify-between space-y-4 transition">
-          <div class="space-y-2.5">
-            <div class="flex items-center justify-between">
-              <span class="font-mincho font-bold text-lg text-[#f5f0e6]">綴 — TSUZURI</span>
-              <span class="text-[10px] font-mono-code text-[#a69f91]">ENVELOPE CARD</span>
-            </div>
-            <p class="text-xs text-[#c7c0b2] leading-relaxed">
-              封蝋が開く3D封筒付きの案内状・デジタル名刺設計室。スマホでそのまま送れるURLを発行。
+        <div class="bg-[#1b1b1e] border border-[#2e2b24] hover:border-[#d4b068]/45 rounded-[4px] p-5 flex flex-col justify-between space-y-4 transition">
+          <div class="space-y-1.5">
+            <div class="font-mincho font-bold text-lg text-[#f4efe4]">綴 — TSUZURI</div>
+            <p class="text-xs text-[#bfb8a8] leading-relaxed">
+              封蝋が開く3D封筒付きの案内状・デジタル名刺設計室。スマホで送れる動くURLを発行。
             </p>
           </div>
-          <div class="pt-3 border-t border-[#2d2a23] flex items-center justify-between text-xs">
-            <a href="https://tsuzuri-studio.creativela.workers.dev/" target="_blank" rel="noopener noreferrer" class="font-bold text-[#e8cb8b] hover:underline">
+          <div class="pt-3 border-t border-[#2c2922] text-xs">
+            <a href="https://tsuzuri-studio.creativela.workers.dev/" target="_blank" rel="noopener noreferrer" class="font-bold text-[#e6c989] hover:underline">
               ツールを開く ↗
             </a>
           </div>
-        </article>
+        </div>
 
         <!-- 帖 — JOU -->
-        <article class="bg-[#1b1b1f] border border-[#2f2c25] hover:border-[#d4b068]/50 rounded-[4px] p-5 flex flex-col justify-between space-y-4 transition">
-          <div class="space-y-2.5">
-            <div class="flex items-center justify-between">
-              <span class="font-mincho font-bold text-lg text-[#f5f0e6]">帖 — JOU</span>
-              <span class="text-[10px] font-mono-code text-[#a69f91]">FOLIO BOOK</span>
-            </div>
-            <p class="text-xs text-[#c7c0b2] leading-relaxed">
-              めくれる箔押しプロフィール帳・デジタル小冊子設計室。スワイプやタップでページをめくれる冊子を作成。
+        <div class="bg-[#1b1b1e] border border-[#2e2b24] hover:border-[#d4b068]/45 rounded-[4px] p-5 flex flex-col justify-between space-y-4 transition">
+          <div class="space-y-1.5">
+            <div class="font-mincho font-bold text-lg text-[#f4efe4]">帖 — JOU</div>
+            <p class="text-xs text-[#bfb8a8] leading-relaxed">
+              めくれる箔押しプロフィール帳・デジタル小冊子設計室。スワイプやタップでページをめくれます。
             </p>
           </div>
-          <div class="pt-3 border-t border-[#2d2a23] flex items-center justify-between text-xs">
-            <a href="https://jou-studio.creativela.workers.dev/" target="_blank" rel="noopener noreferrer" class="font-bold text-[#e8cb8b] hover:underline">
+          <div class="pt-3 border-t border-[#2c2922] text-xs">
+            <a href="https://jou-studio.creativela.workers.dev/" target="_blank" rel="noopener noreferrer" class="font-bold text-[#e6c989] hover:underline">
               ツールを開く ↗
             </a>
           </div>
-        </article>
+        </div>
 
         <!-- 道しるべ -->
-        <article class="bg-[#1b1b1f] border border-[#2f2c25] hover:border-[#d4b068]/50 rounded-[4px] p-5 flex flex-col justify-between space-y-4 transition">
-          <div class="space-y-2.5">
-            <div class="flex items-center justify-between">
-              <span class="font-mincho font-bold text-lg text-[#f5f0e6]">道しるべ</span>
-              <span class="text-[10px] font-mono-code text-[#a69f91]">GUIDE &amp; FLOW</span>
-            </div>
-            <p class="text-xs text-[#c7c0b2] leading-relaxed">
+        <div class="bg-[#1b1b1e] border border-[#2e2b24] hover:border-[#d4b068]/45 rounded-[4px] p-5 flex flex-col justify-between space-y-4 transition">
+          <div class="space-y-1.5">
+            <div class="font-mincho font-bold text-lg text-[#f4efe4]">道しるべ</div>
+            <p class="text-xs text-[#bfb8a8] leading-relaxed">
               初めて訪れる人や依頼者が迷わないための案内・ステップ導線設計ツール。
             </p>
           </div>
-          <div class="pt-3 border-t border-[#2d2a23] flex items-center justify-between text-xs">
-            <a href="https://michishirube.creativela.workers.dev/" target="_blank" rel="noopener noreferrer" class="font-bold text-[#e8cb8b] hover:underline">
+          <div class="pt-3 border-t border-[#2c2922] text-xs">
+            <a href="https://michishirube.creativela.workers.dev/" target="_blank" rel="noopener noreferrer" class="font-bold text-[#e6c989] hover:underline">
               ツールを開く ↗
             </a>
           </div>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <!-- ==================== PRACTICAL / NEW DIRECTION ==================== -->
-  <section id="practical" class="paper-section py-14 sm:py-20 px-4 sm:px-6 border-b border-[#e2dcd0]">
-    <div class="max-w-6xl mx-auto space-y-8">
-      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 border-b border-[#dcd5c7] pb-4">
-        <div>
-          <div class="text-[11px] font-mono-code tracking-[0.18em] uppercase text-[#8c6b32]">PRACTICAL UTILITY</div>
-          <h2 class="font-mincho font-bold text-xl sm:text-2xl text-zinc-900 mt-1">実務・帳票ツール（BillSnap）</h2>
-        </div>
-        <p class="text-xs text-zinc-600">単発の請求・領収・お支払いまとめを素早く形にする実利ツール</p>
-      </div>
-
-      <div class="bg-white border border-[#dcd5c7] rounded-[4px] p-6 sm:p-8 flex flex-col md:flex-row md:items-center justify-between gap-6">
-        <div class="space-y-2 max-w-2xl">
-          <div class="flex items-center gap-2">
-            <span class="font-mono-code text-xs font-bold px-2 py-0.5 rounded-[2px] bg-zinc-900 text-white">BillSnap</span>
-            <span class="text-xs text-zinc-500">請求書・領収書・支払いまとめ</span>
-          </div>
-          <h3 class="font-mincho font-bold text-lg sm:text-xl text-zinc-900">
-            単発の請求・領収・お支払いまとめを3分で作成
-          </h3>
-          <p class="text-xs sm:text-sm text-zinc-600 leading-relaxed">
-            会計ソフトを開くまでもない単発案件やちょっとした精算を、ブラウザ上で即計算・組版して印刷やPDF保存できる実用ツールです。
-          </p>
-        </div>
-        <div class="shrink-0 flex flex-wrap gap-2.5">
-          <a
-            href="#note-guides"
-            class="px-5 py-3 rounded-[3px] bg-zinc-900 hover:bg-zinc-800 text-white text-xs sm:text-sm font-semibold transition"
-          >
-            詳細・案内を見る ↓
-          </a>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- ==================== NOTE GUIDES ==================== -->
-  <section id="note-guides" class="py-14 sm:py-20 px-4 sm:px-6">
-    <div class="max-w-6xl mx-auto space-y-6">
-      <div class="border-b border-[#2f2c25] pb-4">
-        <div class="text-[11px] font-mono-code tracking-[0.18em] uppercase text-[#d4b068]">ARTICLE &amp; RELEASE NOTES</div>
-        <h2 class="font-mincho font-bold text-xl sm:text-2xl text-[#f5f0e6] mt-1">note 公開記事</h2>
-      </div>
-
+  <!-- Note Links -->
+  <section id="notes" class="py-12 sm:py-16 px-4 sm:px-6">
+    <div class="max-w-6xl mx-auto space-y-5">
+      <h2 class="font-mincho font-bold text-xl text-[#f4efe4]">note 記事リンク</h2>
       <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
         <a
           href="https://note.com/masa_ai25/n/n95f4eff7c66d?sub_rt=share_pw"
           target="_blank"
           rel="noopener noreferrer"
-          class="bg-[#1b1b1f] border border-[#d4b068]/50 hover:border-[#d4b068] rounded-[4px] p-5 flex items-center justify-between gap-4 transition group"
+          class="bg-[#1b1b1e] border border-[#d4b068]/50 hover:border-[#d4b068] rounded-[4px] p-4 flex items-center justify-between gap-3 transition"
         >
-          <div class="space-y-1 min-w-0">
-            <div class="text-[10px] font-mono-code text-[#e8cb8b]">規 — NORI</div>
-            <div class="font-mincho font-bold text-sm sm:text-base text-[#f5f0e6] group-hover:text-[#e8cb8b] transition">
-              ご依頼ガイドライン・利用規約設計室（note記事）
-            </div>
-            <p class="text-xs text-[#a69f91] truncate">規約シート＆同意確認URLの作り方・活用ガイド</p>
+          <div>
+            <div class="text-[10px] font-mono-code text-[#e6c989]">規 — NORI</div>
+            <div class="font-mincho font-bold text-sm text-[#f4efe4] mt-0.5">ご依頼ガイドライン・利用規約設計室（note）</div>
           </div>
-          <span class="text-[#e8cb8b] text-sm shrink-0">↗</span>
+          <span class="text-[#e6c989] text-sm">↗</span>
         </a>
 
         <a
           href="https://note.com/masa_ai25/n/n8f8dbcd856e3"
           target="_blank"
           rel="noopener noreferrer"
-          class="bg-[#1b1b1f] border border-[#2f2c25] hover:border-[#d4b068]/50 rounded-[4px] p-5 flex items-center justify-between gap-4 transition group"
+          class="bg-[#1b1b1e] border border-[#2e2b24] hover:border-[#d4b068]/45 rounded-[4px] p-4 flex items-center justify-between gap-3 transition"
         >
-          <div class="space-y-1 min-w-0">
-            <div class="text-[10px] font-mono-code text-[#a69f91]">STUDIO ARCHIVE</div>
-            <div class="font-mincho font-bold text-sm sm:text-base text-[#f5f0e6] group-hover:text-[#e8cb8b] transition">
-              CreativeLA ツール案内・制作ノート
-            </div>
-            <p class="text-xs text-[#a69f91] truncate">各ツールの特徴や使い方のまとめ記事</p>
+          <div>
+            <div class="text-[10px] font-mono-code text-[#a69f91]">note</div>
+            <div class="font-mincho font-bold text-sm text-[#f4efe4] mt-0.5">CreativeLA 案内・制作ノート</div>
           </div>
-          <span class="text-[#e8cb8b] text-sm shrink-0">↗</span>
+          <span class="text-[#e6c989] text-sm">↗</span>
         </a>
       </div>
     </div>
   </section>
 
-  <!-- ==================== FOOTER ==================== -->
-  <footer class="mt-auto border-t border-[#2f2c25] bg-[#101012] py-8 px-4 sm:px-6 text-xs text-[#8d8678]">
-    <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
-      <div class="font-mincho text-[#d8d1c2]">CreativeLA — ブラウザ完結デジタル道具室</div>
-      <div>入力内容はブラウザ内のみで処理されます（外部サーバーへの送信・保存なし）。</div>
+  <!-- Footer -->
+  <footer class="mt-auto border-t border-[#2e2b24] py-6 px-4 sm:px-6 text-xs text-[#8d8678]">
+    <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2">
+      <span class="font-mincho text-[#c7c0b2]">CreativeLA</span>
+      <span>入力内容はブラウザ内のみで処理されます。</span>
     </div>
   </footer>
 
