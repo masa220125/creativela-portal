@@ -148,6 +148,7 @@
       <nav class="hidden md:flex items-center gap-7 text-xs tracking-[0.16em] text-[#D6CFC2]">
         <a href="#philosophy" class="hover:text-[#E5C88B] transition">選ばれる理由</a>
         <a href="#tools" class="hover:text-[#E5C88B] transition">六つの道具</a>
+        <a href="#pro-pass" class="hover:text-[#E5C88B] transition">共通PROパス</a>
         <a href="#compare" class="hover:text-[#E5C88B] transition">用途早見表</a>
         <a href="#guide" class="hover:text-[#E5C88B] transition">安心設計</a>
       </nav>
@@ -177,8 +178,9 @@
           <ul class="space-y-3 text-sm font-mincho tracking-wider">
             <li><a href="#philosophy" onclick="closeDrawer()" class="block py-1 text-[#E7E2D8] hover:text-[#E5C88B]">一、選ばれる理由</a></li>
             <li><a href="#tools" onclick="closeDrawer()" class="block py-1 text-[#E7E2D8] hover:text-[#E5C88B]">二、六つの道具一覧</a></li>
-            <li><a href="#compare" onclick="closeDrawer()" class="block py-1 text-[#E7E2D8] hover:text-[#E5C88B]">三、目的別・用途早見表</a></li>
-            <li><a href="#guide" onclick="closeDrawer()" class="block py-1 text-[#E7E2D8] hover:text-[#E5C88B]">四、データの扱い・安心設計</a></li>
+            <li><a href="#pro-pass" onclick="closeDrawer()" class="block py-1 text-[#E5C88B] hover:underline">三、全ツール共通PROパス</a></li>
+            <li><a href="#compare" onclick="closeDrawer()" class="block py-1 text-[#E7E2D8] hover:text-[#E5C88B]">四、目的別・用途早見表</a></li>
+            <li><a href="#guide" onclick="closeDrawer()" class="block py-1 text-[#E7E2D8] hover:text-[#E5C88B]">五、データの扱い・安心設計</a></li>
           </ul>
         </div>
 
@@ -250,8 +252,8 @@
             <a href="#tools" class="w-full sm:w-auto px-8 py-4 bg-gradient-to-r from-[#C5A059] to-[#DFC07D] text-[#141311] font-mincho font-bold text-sm tracking-widest hover:brightness-105 transition shadow-lg">
               六つの道具を無料で使う
             </a>
-            <a href="#philosophy" class="w-full sm:w-auto px-7 py-4 border border-[#C5A059]/50 text-[#E5C88B] text-xs sm:text-sm tracking-widest hover:bg-[#C5A059]/10 transition">
-              他社ツールとの違いを見る
+            <a href="#pro-pass" class="w-full sm:w-auto px-7 py-4 border border-[#C5A059]/50 text-[#E5C88B] text-xs sm:text-sm tracking-widest hover:bg-[#C5A059]/10 transition">
+              全ツール共通PROパスを見る
             </a>
           </div>
 
@@ -343,6 +345,35 @@
 
     <div id="tool-grid" class="grid grid-cols-1 md:grid-cols-2 gap-7">
       <!-- JSで描画 -->
+    </div>
+
+    <!-- 全ツール共通PROパス案内（既存の和モダン世界観に合わせた追加枠） -->
+    <div id="pro-pass" class="mt-10 bg-urushi-pattern border-2 border-[#C5A059]/60 p-7 sm:p-9 text-[#F4F0E6] shadow-xl">
+      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+        <div class="space-y-2.5 max-w-2xl">
+          <div class="inline-flex items-center gap-2 px-3 py-1 border border-[#C5A059]/50 bg-[#1E1C19] text-[11px] tracking-widest text-[#E5C88B]">
+            <span>✦ 全6ツール共通・買い切りパス</span>
+          </div>
+          <h3 class="font-mincho text-xl sm:text-2xl font-bold text-kinpaku leading-snug">
+            ひとつのパスコードで、全6つの道具のPRO機能をまとめて解放
+          </h3>
+          <p class="text-xs sm:text-sm text-[#CFC8BA] leading-relaxed">
+            全8種の和モダン装丁テーマ・SNS用高解像度一括PNG出力・クレジット非表示・ページ数や条項数の上限解放が、シリーズ全ツールで永久に使える共通パスコードをnoteにて配布しています（各ツール右上の「PRO解除」から入力可能）。
+          </p>
+        </div>
+
+        <div class="shrink-0 flex flex-col sm:flex-row lg:flex-col gap-2.5">
+          <a
+            id="common-pro-note-link"
+            href="https://note.com/masa_ai25"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="px-7 py-4 bg-gradient-to-r from-[#C5A059] to-[#DFC07D] text-[#141311] font-mincho font-bold text-xs sm:text-sm tracking-widest text-center hover:brightness-105 transition shadow-md"
+          >
+            全ツール共通PROパスを見る（note） ↗
+          </a>
+        </div>
+      </div>
     </div>
   </main>
 
@@ -476,6 +507,13 @@
   </div>
 
   <script>
+    // ▼ 公開した「全ツール共通PROパス」のnote記事URLに書き換えると一括反映されます
+    const COMMON_PRO_NOTE_URL = "https://note.com/masa_ai25/n/n54041028c5e3?sub_rt=share_pw";
+    const commonNoteLinkEl = document.getElementById("common-pro-note-link");
+    if (commonNoteLinkEl) {
+      commonNoteLinkEl.href = COMMON_PRO_NOTE_URL;
+    }
+
     const TOOLS = [
       {
         kanji: "帖",
