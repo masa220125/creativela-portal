@@ -213,7 +213,7 @@
     </aside>
   </div>
 
-  <!-- ヒーローセクション（キャッチコピー上下に贅沢な余白を持たせた和の構図） -->
+  <!-- ヒーローセクション -->
   <section class="bg-urushi-pattern text-[#F4F0E6] relative overflow-hidden border-b-2 border-[#C5A059]/40">
     <div class="pointer-events-none select-none absolute -right-6 top-6 font-mincho text-[180px] sm:text-[260px] font-bold text-[#C5A059]/[0.04] leading-none">
       匠
@@ -230,7 +230,6 @@
             </span>
           </div>
 
-          <!-- 上下を広く空けて呼吸させたメインコピー -->
           <h1 class="font-mincho tracking-wider my-2">
             <span class="block text-[20px] sm:text-[30px] md:text-[34px] font-medium text-[#E5DFD3] leading-snug mb-3.5 sm:mb-4">
               面倒な作業を、もっと簡単に。
@@ -365,7 +364,7 @@
         <div class="shrink-0 flex flex-col sm:flex-row lg:flex-col gap-2.5">
           <a
             id="common-pro-note-link"
-            href="https://note.com/masa_ai25"
+            href="https://note.com/masa_ai25/n/n54041028c5e3?sub_rt=share_pw"
             target="_blank"
             rel="noopener noreferrer"
             class="px-7 py-4 bg-gradient-to-r from-[#C5A059] to-[#DFC07D] text-[#141311] font-mincho font-bold text-xs sm:text-sm tracking-widest text-center hover:brightness-105 transition shadow-md"
@@ -491,6 +490,29 @@
     </p>
   </footer>
 
+  <!-- サンプル画像プレビューモーダル（画像出力型ツール用） -->
+  <div id="sample-modal" onclick="closeSampleModal()" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 p-4 backdrop-blur-xs">
+    <div onclick="event.stopPropagation()" class="bg-[#FAF8F2] border-2 border-[#C5A059]/70 max-w-3xl w-full max-h-[88vh] flex flex-col shadow-2xl">
+      <div class="flex items-center justify-between px-5 sm:px-6 py-3.5 bg-[#141311] text-[#F4F0E6]">
+        <div>
+          <span class="font-en text-[10px] tracking-[0.25em] text-[#C5A059] uppercase block">Output Sample</span>
+          <h3 id="sample-modal-title" class="font-mincho font-bold text-sm sm:text-base tracking-wider">完成サンプル</h3>
+        </div>
+        <button onclick="closeSampleModal()" class="text-[#C5A059] hover:text-white text-lg px-2">✕</button>
+      </div>
+      <div id="sample-modal-body" class="p-4 sm:p-6 overflow-y-auto flex-1 bg-[#EAE5D9] space-y-4">
+      </div>
+      <div class="px-5 sm:px-6 py-3.5 border-t border-[#DFD8C8] flex flex-wrap items-center justify-between gap-2 bg-[#FAF8F2]">
+        <a id="sample-modal-launch" href="#" target="_blank" rel="noopener noreferrer" class="px-5 py-2.5 bg-[#141311] text-[#E5C88B] font-mincho text-xs font-bold tracking-widest hover:bg-[#967231] hover:text-white transition">
+          このツールを起動して作る ↗
+        </a>
+        <button onclick="closeSampleModal()" class="px-5 py-2 border border-[#DFD8C8] text-[#57524A] font-mincho text-xs tracking-widest hover:border-[#141311] transition">
+          閉じる
+        </button>
+      </div>
+    </div>
+  </div>
+
   <!-- 法務・運営情報モーダル -->
   <div id="legal-modal" onclick="closeLegalModal()" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/65 p-4 backdrop-blur-xs">
     <div onclick="event.stopPropagation()" class="bg-[#FAF8F2] border-2 border-[#C5A059]/60 max-w-lg w-full max-h-[82vh] flex flex-col shadow-2xl">
@@ -507,7 +529,6 @@
   </div>
 
   <script>
-    // ▼ 公開した「全ツール共通PROパス」のnote記事URLに書き換えると一括反映されます
     const COMMON_PRO_NOTE_URL = "https://note.com/masa_ai25/n/n54041028c5e3?sub_rt=share_pw";
     const commonNoteLinkEl = document.getElementById("common-pro-note-link");
     if (commonNoteLinkEl) {
@@ -516,6 +537,7 @@
 
     const TOOLS = [
       {
+        id: "jou",
         kanji: "帖",
         en: "JOU",
         accentColor: "#8C3B2B",
@@ -527,9 +549,11 @@
         freeNote: "無料：4ページ構成・メニュー登録・PNG/HTML出力",
         proNote: "PRO：6ページフル構成解放・全装丁・クレジット非表示",
         url: "https://jou-studio.creativela.workers.dev",
-        sampleUrl: "https://x.gd/qVWD5"
+        sampleUrl: "https://x.gd/qVWD5",
+        noteUrl: "https://note.com/masa_ai25/n/nf12b4f43a7cc?sub_rt=share_pw"
       },
       {
+        id: "tsuzuri",
         kanji: "綴",
         en: "TSUZURI",
         accentColor: "#2B4C65",
@@ -541,9 +565,11 @@
         freeNote: "無料：表裏編集・URL共有・PNG/HTML保存",
         proNote: "PRO：限定招待状プリセット・全8種装丁・クレジット非表示",
         url: "https://tsuzuri-studio.creativela.workers.dev",
-        sampleUrl: "https://x.gd/pndAj"
+        sampleUrl: "https://x.gd/pndAj",
+        noteUrl: "https://note.com/masa_ai25/n/na85d5e298ba9?sub_rt=share_b"
       },
       {
+        id: "haku",
         kanji: "箔",
         en: "HAKU",
         accentColor: "#967231",
@@ -554,9 +580,18 @@
         description: "SNSやDMの依頼メモを貼り付けるだけで、料金・オプション・納期・修正回数・取引条件を自動整理。プロらしい和紙×箔押し見積書を画像で即送信できます。",
         freeNote: "無料：文章解析・基本テーマ・PNG/JSON保存",
         proNote: "PRO：全8種テーマ・4種出力サイズ・一括PNG出力",
-        url: "https://haku-studio.creativela.workers.dev"
+        url: "https://haku-studio.creativela.workers.dev",
+        sampleImages: [
+          {
+            src: "sample-haku.png",
+            caption: "雑メモ一発流し込みで自動生成した『箔 — HAKU』料金表サンプル（16:9）"
+          }
+        ],
+        sampleNote: "『箔 — HAKU』を開いて「イラスト・Live2D依頼」テンプレートを押すだけで、この構成の料金表がワンクリックで生成されます。",
+        noteUrl: "https://note.com/masa_ai25/n/n8f8dbcd856e3?sub_rt=share_b"
       },
       {
+        id: "sai",
         kanji: "裁",
         en: "SAI",
         accentColor: "#3B5E47",
@@ -567,9 +602,18 @@
         description: "商品・ホテル・サービスプランなどの違いや評価ポイント、情報取得日・出典URLを入力するだけ。スマホでも見やすい比較資料を短時間で作成できます。",
         freeNote: "無料：比較表作成・文章解析・PNG/JSON保存",
         proNote: "PRO：候補数拡張・全8種テーマ・4種サイズ一括出力",
-        url: "https://sai-studio.creativela.workers.dev"
+        url: "https://sai-studio.creativela.workers.dev",
+        sampleImages: [
+          {
+            src: "sample-sai.png",
+            caption: "写真＋比較軸マトリクス＋推し結論を1枚にまとめた『裁 — SAI』比較シートサンプル"
+          }
+        ],
+        sampleNote: "『裁 — SAI』を開くと「購入・サービス比較」「店・宿比較」「企画案比較」の3種プリセットが最初から入っており、すぐにPNG出力を体験できます。",
+        noteUrl: "https://note.com/masa_ai25/n/n611682a10da8?sub_rt=share_b"
       },
       {
+        id: "michishirube",
         kanji: "道しるべ",
         en: "MICHISHIRUBE",
         accentColor: "#5E436E",
@@ -580,9 +624,26 @@
         description: "旅行のタイムスケジュール作成と、複雑な立替金の自動精算をひとつに集約。移動中にアプリを開かなくても予定を確認できるロック画面用画像も一発生成します。",
         freeNote: "無料：日程管理・立替自動精算・無料デザイン3種",
         proNote: "PRO：限定デザイン3種追加（計6種）・クレジット非表示",
-        url: "https://michishirube.creativela.workers.dev"
+        url: "https://michishirube.creativela.workers.dev",
+        sampleImages: [
+          {
+            src: "sample-michishirube-1.png",
+            caption: "① スマホのロック画面にそのまま貼れるタイムテーブル＆持ち物チェックリスト"
+          },
+          {
+            src: "sample-michishirube-2.png",
+            caption: "② 搭乗券・チケット風しおりカード"
+          },
+          {
+            src: "sample-michishirube-3.png",
+            caption: "③ 誰が誰にいくら払うか自動計算する立替精算レシート画像"
+          }
+        ],
+        sampleNote: "『ミチシルベ』を開いて上の見本ボタン（「テーマパーク開園待ち」「1泊2日・箱根温泉旅」「カフェ巡り＆遠征ライブ」）を押すと、しおり＆精算レシートが即座に体験できます。",
+        noteUrl: "https://note.com/masa_ai25/n/nac0413e4ed93?sub_rt=share_b"
       },
       {
+        id: "nori",
         kanji: "規",
         en: "NORI",
         accentColor: "#A6372D",
@@ -603,6 +664,31 @@
     TOOLS.forEach(tool => {
       const card = document.createElement("article");
       card.className = "washi-craft-card p-7 flex flex-col justify-between";
+
+      let sampleButtonHtml = "";
+      if (tool.sampleUrl) {
+        sampleButtonHtml = `
+          <a
+            href="${tool.sampleUrl}"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="sm:w-auto text-center py-3 px-3.5 border border-[#C5A059] bg-[#FAF8F2] text-[#8A6526] font-mincho text-xs font-semibold tracking-wider hover:bg-[#C5A059]/15 transition"
+          >
+            体験サンプル ↗
+          </a>
+        `;
+      } else if (tool.sampleImages) {
+        sampleButtonHtml = `
+          <button
+            type="button"
+            onclick="openSampleModal('${tool.id}')"
+            class="sm:w-auto text-center py-3 px-3.5 border border-[#C5A059] bg-[#FAF8F2] text-[#8A6526] font-mincho text-xs font-semibold tracking-wider hover:bg-[#C5A059]/15 transition cursor-pointer"
+          >
+            体験サンプル
+          </button>
+        `;
+      }
+
       card.innerHTML = `
         <div>
           <div class="flex items-center justify-between gap-2 mb-5">
@@ -636,40 +722,75 @@
             <p>・${tool.freeNote}</p>
             <p class="text-[#8A6526] font-medium">・${tool.proNote}</p>
           </div>
-          <div class="flex flex-col sm:flex-row flex-wrap gap-2">
+          <div class="space-y-2">
             <a
               href="${tool.url}"
               target="_blank"
               rel="noopener noreferrer"
-              class="flex-1 min-w-[160px] text-center py-3.5 px-4 bg-[#141311] text-[#F4F0E6] font-mincho text-xs sm:text-sm font-semibold tracking-widest hover:bg-[#967231] hover:text-white transition"
+              class="block w-full text-center py-3.5 px-4 bg-[#141311] text-[#F4F0E6] font-mincho text-xs sm:text-sm font-semibold tracking-widest hover:bg-[#967231] hover:text-white transition"
             >
               『${tool.kanji}』を開く（無料） ↗
             </a>
-            ${tool.sampleUrl ? `
-              <a
-                href="${tool.sampleUrl}"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="sm:w-auto text-center py-3.5 px-3.5 border border-[#C5A059] bg-[#FAF8F2] text-[#8A6526] font-mincho text-xs font-semibold tracking-wider hover:bg-[#C5A059]/15 transition"
-              >
-                体験サンプル ↗
-              </a>
-            ` : ''}
-            ${tool.noteUrl ? `
-              <a
-                href="${tool.noteUrl}"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="sm:w-auto text-center py-3.5 px-3.5 border border-[#DFD8C8] bg-[#F4F0E6] text-[#57524A] font-mincho text-xs font-semibold tracking-wider hover:border-[#C5A059] hover:text-[#1C1A17] transition"
-              >
-                note案内 ↗
-              </a>
-            ` : ''}
+            <div class="grid grid-cols-2 gap-2">
+              ${sampleButtonHtml}
+              ${tool.noteUrl ? `
+                <a
+                  href="${tool.noteUrl}"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="text-center py-3 px-3.5 border border-[#DFD8C8] bg-[#F4F0E6] text-[#57524A] font-mincho text-xs font-semibold tracking-wider hover:border-[#C5A059] hover:text-[#1C1A17] transition"
+                >
+                  note案内 ↗
+                </a>
+              ` : ''}
+            </div>
           </div>
         </div>
       `;
       grid.appendChild(card);
     });
+
+    function openSampleModal(toolId) {
+      const tool = TOOLS.find(t => t.id === toolId);
+      if (!tool) return;
+      document.getElementById("sample-modal-title").textContent = `『${tool.kanji} — ${tool.en}』出力サンプル`;
+      const launchEl = document.getElementById("sample-modal-launch");
+      launchEl.href = tool.url;
+      launchEl.textContent = `『${tool.kanji}』を開いて実際に作る ↗`;
+
+      const bodyEl = document.getElementById("sample-modal-body");
+      const imgsHtml = (tool.sampleImages || []).map(item => `
+        <figure class="bg-white border border-[#DFD8C8] p-2.5 shadow-xs space-y-2">
+          <img
+            src="${item.src}"
+            alt="${item.caption}"
+            class="w-full h-auto block mx-auto max-h-[56vh] object-contain"
+            onerror="this.parentElement.style.display='none'"
+          />
+          <figcaption class="text-[11px] text-[#57524A] text-center font-medium">${item.caption}</figcaption>
+        </figure>
+      `).join("");
+
+      bodyEl.innerHTML = `
+        ${imgsHtml}
+        <div class="bg-[#FAF8F2] border-l-2 border-[#C5A059] p-4 text-xs sm:text-sm text-[#1C1A17] leading-relaxed">
+          <strong class="font-mincho block mb-1 text-[#8A6526]">✦ すぐ試す方法</strong>
+          ${tool.sampleNote || ""}
+        </div>
+      `;
+
+      const modal = document.getElementById("sample-modal");
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+      document.body.style.overflow = "hidden";
+    }
+
+    function closeSampleModal() {
+      const modal = document.getElementById("sample-modal");
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+      document.body.style.overflow = "";
+    }
 
     function openDrawer() {
       document.getElementById("nav-drawer-overlay").classList.remove("hidden");
