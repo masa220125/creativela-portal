@@ -347,7 +347,7 @@
       <!-- JSで描画 -->
     </div>
 
-    <!-- 全ツール共通PROパス案内（既存の和モダン世界観に合わせた追加枠） -->
+    <!-- 全ツール共通PROパス案内 -->
     <div id="pro-pass" class="mt-10 bg-urushi-pattern border-2 border-[#C5A059]/60 p-7 sm:p-9 text-[#F4F0E6] shadow-xl">
       <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
         <div class="space-y-2.5 max-w-2xl">
@@ -526,7 +526,8 @@
         description: "プロフィール・実績・料金・メニューを一冊のデジタル冊子に凝縮。ページをめくる体験ごとURLで共有でき、PNG一括出力やHTML保存にも対応します。",
         freeNote: "無料：4ページ構成・メニュー登録・PNG/HTML出力",
         proNote: "PRO：6ページフル構成解放・全装丁・クレジット非表示",
-        url: "https://jou-studio.creativela.workers.dev"
+        url: "https://jou-studio.creativela.workers.dev",
+        sampleUrl: "https://x.gd/qVWD5"
       },
       {
         kanji: "綴",
@@ -539,7 +540,8 @@
         description: "用途を選んで入力するだけで、表面・裏面まで整った立体封筒付きの招待状・案内状が完成。画像保存はもちろん、開く演出つきのURLでそのまま送れます。",
         freeNote: "無料：表裏編集・URL共有・PNG/HTML保存",
         proNote: "PRO：限定招待状プリセット・全8種装丁・クレジット非表示",
-        url: "https://tsuzuri-studio.creativela.workers.dev"
+        url: "https://tsuzuri-studio.creativela.workers.dev",
+        sampleUrl: "https://x.gd/pndAj"
       },
       {
         kanji: "箔",
@@ -592,6 +594,7 @@
         freeNote: "無料：かんたん規約生成・同意URL発行・PNG保存",
         proNote: "PRO：全8種装丁・4種サイズ一括出力・6条項拡張",
         url: "https://nori-studio.creativela.workers.dev",
+        sampleUrl: "https://x.gd/9iVENQ",
         noteUrl: "https://note.com/masa_ai25/n/n95f4eff7c66d?sub_rt=share_pw"
       }
     ];
@@ -633,21 +636,31 @@
             <p>・${tool.freeNote}</p>
             <p class="text-[#8A6526] font-medium">・${tool.proNote}</p>
           </div>
-          <div class="flex flex-col sm:flex-row gap-2">
+          <div class="flex flex-col sm:flex-row flex-wrap gap-2">
             <a
               href="${tool.url}"
               target="_blank"
               rel="noopener noreferrer"
-              class="flex-1 text-center py-3.5 px-4 bg-[#141311] text-[#F4F0E6] font-mincho text-xs sm:text-sm font-semibold tracking-widest hover:bg-[#967231] hover:text-white transition"
+              class="flex-1 min-w-[160px] text-center py-3.5 px-4 bg-[#141311] text-[#F4F0E6] font-mincho text-xs sm:text-sm font-semibold tracking-widest hover:bg-[#967231] hover:text-white transition"
             >
               『${tool.kanji}』を開く（無料） ↗
             </a>
+            ${tool.sampleUrl ? `
+              <a
+                href="${tool.sampleUrl}"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="sm:w-auto text-center py-3.5 px-3.5 border border-[#C5A059] bg-[#FAF8F2] text-[#8A6526] font-mincho text-xs font-semibold tracking-wider hover:bg-[#C5A059]/15 transition"
+              >
+                体験サンプル ↗
+              </a>
+            ` : ''}
             ${tool.noteUrl ? `
               <a
                 href="${tool.noteUrl}"
                 target="_blank"
                 rel="noopener noreferrer"
-                class="sm:w-auto text-center py-3.5 px-4 border border-[#C5A059] bg-[#FAF8F2] text-[#8A6526] font-mincho text-xs font-semibold tracking-wider hover:bg-[#C5A059]/15 transition"
+                class="sm:w-auto text-center py-3.5 px-3.5 border border-[#DFD8C8] bg-[#F4F0E6] text-[#57524A] font-mincho text-xs font-semibold tracking-wider hover:border-[#C5A059] hover:text-[#1C1A17] transition"
               >
                 note案内 ↗
               </a>
